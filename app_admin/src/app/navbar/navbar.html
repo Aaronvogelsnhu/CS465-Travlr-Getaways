@@ -1,0 +1,25 @@
+<nav class="navbar navbar-expand-lg bg-light border-bottom">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">
+      Travlr Getaways Admin
+    </a>
+
+    <div class="d-flex align-items-center gap-3">
+      <a class="nav-link" routerLink="/">Trips</a>
+
+      @if (isLoggedIn()) {
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          (click)="onLogout()"
+        >
+          Log Out
+        </button>
+      } @else {
+        <a class="btn btn-primary" routerLink="/login">
+          Log In
+        </a>
+      }
+    </div>
+  </div>
+</nav>
