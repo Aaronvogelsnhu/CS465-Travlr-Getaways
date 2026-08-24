@@ -1,0 +1,145 @@
+<div class="container mt-4 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+      <h2 class="text-center mb-4">Add Trip</h2>
+
+      @if (errorMessage()) {
+        <div class="alert alert-danger">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      @if (successMessage()) {
+        <div class="alert alert-success">
+          {{ successMessage() }}
+        </div>
+      }
+
+      <form [formGroup]="addForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label for="code" class="form-label">Trip Code</label>
+          <input
+            id="code"
+            type="text"
+            class="form-control"
+            formControlName="code"
+            [class.is-invalid]="submitted && f['code'].errors"
+          />
+
+          @if (submitted && f['code'].errors) {
+            <div class="invalid-feedback">
+              Trip code is required.
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="name" class="form-label">Trip Name</label>
+          <input
+            id="name"
+            type="text"
+            class="form-control"
+            formControlName="name"
+            [class.is-invalid]="submitted && f['name'].errors"
+          />
+
+          @if (submitted && f['name'].errors) {
+            <div class="invalid-feedback">
+              Trip name is required.
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="length" class="form-label">Length</label>
+          <input
+            id="length"
+            type="text"
+            class="form-control"
+            formControlName="length"
+            placeholder="4 nights / 5 days"
+            [class.is-invalid]="submitted && f['length'].errors"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="start" class="form-label">Start Date</label>
+          <input
+            id="start"
+            type="date"
+            class="form-control"
+            formControlName="start"
+            [class.is-invalid]="submitted && f['start'].errors"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="resort" class="form-label">Resort</label>
+          <input
+            id="resort"
+            type="text"
+            class="form-control"
+            formControlName="resort"
+            placeholder="Emerald Bay, 3 stars"
+            [class.is-invalid]="submitted && f['resort'].errors"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="perPerson" class="form-label">
+            Price Per Person
+          </label>
+
+          <input
+            id="perPerson"
+            type="text"
+            class="form-control"
+            formControlName="perPerson"
+            placeholder="799.00"
+            [class.is-invalid]="submitted && f['perPerson'].errors"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="image" class="form-label">Image Filename</label>
+          <input
+            id="image"
+            type="text"
+            class="form-control"
+            formControlName="image"
+            placeholder="reef1.jpg"
+            [class.is-invalid]="submitted && f['image'].errors"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label">
+            Description
+          </label>
+
+          <textarea
+            id="description"
+            rows="5"
+            class="form-control"
+            formControlName="description"
+            [class.is-invalid]="submitted && f['description'].errors"
+          ></textarea>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-primary">
+            Save Trip
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="cancel()"
+          >
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
